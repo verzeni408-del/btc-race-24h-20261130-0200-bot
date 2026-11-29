@@ -1,0 +1,1 @@
+{"description":"Two-mode cbBTC trading bot for the make.fun btc-race-24h-20261130-0200 race (DP-optimal dev schedule + causal trend rider).","engines":{"node":">=22"},"license":"MIT","main":"main.ts","name":"btc-race-24h-20261130-0200-bot","type":"module","version":"1.0.0"}
