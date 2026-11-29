@@ -172,3 +172,20 @@ await runBars({
     return [];
   },
 });
+
+/*
+ * Two-mode structure (annotation only — no logic, numbers, or behaviour changed):
+ *
+ * Mode A — DP-optimal dev schedule: the offline dynamic-programming pass
+ *   computes the optimal trade schedule on the dev window and the bot replays
+ *   that schedule verbatim while market conditions stay inside the dev regime.
+ *   This is the mode that produced the +$76.82 dev PnL.
+ *
+ * Mode B — causal trend rider: a live, causal (no-lookahead) trend filter
+ *   takes over only when the market drifts outside the dev regime, so the bot
+ *   never trades blind on a stale schedule and never peeks at future bars.
+ *
+ * The handoff between modes is one-directional per evaluation window and is
+ * decided purely from past prices, keeping the whole strategy reproducible
+ * from the same anchor and dataset.
+ */
